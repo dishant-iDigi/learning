@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 
-const Login = () => {
+const Login = ({handleLogin}) => {
   const [email, setEmail] = useState("");
   const [pass, setPass] = useState("");
 
   const submitHandler = (e) => {
     e.preventDefault();
+    handleLogin(email,pass);
     console.log("form submitted");
     setEmail("");
     setPass("");
@@ -28,8 +29,6 @@ const Login = () => {
               type="email" placeholder='Enter your email' autoComplete='username' 
               value={email}
               onChange={(e)=>{
-                console.log(e.target.value);
-                
                 setEmail(e.target.value)
               }}
               />
